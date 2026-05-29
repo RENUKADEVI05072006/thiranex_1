@@ -1,0 +1,532 @@
+<!-- =========================================
+HTML5 SEMANTIC & ACCESSIBLE PORTFOLIO
+WCAG + SEO + ARIA ACCESSIBILITY
+MULTI-PAGE STYLE STRUCTURE
+========================================= -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <!-- =========================================
+       SEO META TAGS
+  ========================================= -->
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="description"
+    content="Professional Frontend Developer Portfolio showcasing projects, skills, and contact information."
+  />
+
+  <meta
+    name="keywords"
+    content="Frontend Developer, HTML5, CSS3, JavaScript, React, Portfolio"
+  />
+
+  <meta
+    name="author"
+    content="Arun"
+  />
+
+  <meta
+    name="robots"
+    content="index, follow"
+  />
+
+  <title>
+    Arun Portfolio | Frontend Developer
+  </title>
+
+  <!-- =========================================
+       BASIC STYLES
+  ========================================= -->
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      line-height:1.6;
+      background:#f9fafb;
+      color:#111827;
+    }
+
+    a{
+      text-decoration:none;
+      color:#2563eb;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    header,
+    nav,
+    main,
+    section,
+    article,
+    aside,
+    footer{
+      padding:20px;
+    }
+
+    header{
+      background:#111827;
+      color:white;
+    }
+
+    nav ul{
+      list-style:none;
+
+      display:flex;
+      gap:20px;
+
+      margin-top:10px;
+    }
+
+    nav a{
+      color:white;
+      font-weight:bold;
+    }
+
+    .hero{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:20px;
+      padding:40px 20px;
+    }
+
+    .hero img{
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .projects{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:20px;
+      margin-top:20px;
+    }
+
+    article{
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    aside{
+      background:#e5e7eb;
+      border-radius:10px;
+      margin-top:20px;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+
+      max-width:500px;
+    }
+
+    input,
+    textarea{
+      padding:12px;
+      border:1px solid #d1d5db;
+      border-radius:8px;
+      font-size:16px;
+    }
+
+    button{
+      padding:12px;
+      border:none;
+      background:#2563eb;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    footer{
+      background:#111827;
+      color:white;
+      text-align:center;
+      margin-top:40px;
+    }
+
+    /* =========================================
+       FOCUS ACCESSIBILITY
+    ========================================= */
+
+    a:focus,
+    button:focus,
+    input:focus,
+    textarea:focus{
+
+      outline:3px solid #2563eb;
+      outline-offset:3px;
+
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+
+    @media(min-width:768px){
+
+      .hero{
+        flex-direction:row;
+        text-align:left;
+        justify-content:center;
+      }
+
+      .projects{
+        grid-template-columns:
+        repeat(2,1fr);
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- =========================================
+       HEADER
+  ========================================= -->
+
+  <header role="banner">
+
+    <div class="container">
+
+      <h1>
+        Arun Portfolio
+      </h1>
+
+      <!-- NAVIGATION -->
+
+      <nav
+        aria-label="Main Navigation"
+      >
+
+        <ul>
+
+          <li>
+            <a href="#home">
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a href="#about">
+              About
+            </a>
+          </li>
+
+          <li>
+            <a href="#projects">
+              Projects
+            </a>
+          </li>
+
+          <li>
+            <a href="#contact">
+              Contact
+            </a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- =========================================
+       MAIN CONTENT
+  ========================================= -->
+
+  <main
+    id="home"
+    role="main"
+  >
+
+    <!-- HERO SECTION -->
+
+    <section
+      class="hero"
+      aria-labelledby="hero-heading"
+    >
+
+      <img
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e"
+        alt="Portrait of Arun Frontend Developer"
+      />
+
+      <div>
+
+        <h2 id="hero-heading">
+          Frontend Developer
+        </h2>
+
+        <p>
+
+          Passionate about building accessible,
+          responsive, and user-friendly web
+          applications using modern web
+          technologies.
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+    >
+
+      <div class="container">
+
+        <h2 id="about-heading">
+          About Me
+        </h2>
+
+        <p>
+
+          I specialize in creating semantic,
+          accessible, and performance-optimized
+          websites following WCAG accessibility
+          standards and SEO best practices.
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECTS SECTION -->
+
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+    >
+
+      <div class="container">
+
+        <h2 id="projects-heading">
+          Projects
+        </h2>
+
+        <div class="projects">
+
+          <!-- PROJECT 1 -->
+
+          <article
+            aria-labelledby="project1-title"
+          >
+
+            <h3 id="project1-title">
+              E-commerce Website
+            </h3>
+
+            <p>
+
+              Fully responsive online shopping
+              platform built with React.
+
+            </p>
+
+          </article>
+
+          <!-- PROJECT 2 -->
+
+          <article
+            aria-labelledby="project2-title"
+          >
+
+            <h3 id="project2-title">
+              Weather Dashboard
+            </h3>
+
+            <p>
+
+              Real-time weather application using
+              asynchronous JavaScript and REST APIs.
+
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ASIDE -->
+
+    <aside
+      aria-labelledby="skills-heading"
+    >
+
+      <div class="container">
+
+        <h2 id="skills-heading">
+          Skills
+        </h2>
+
+        <ul>
+
+          <li>HTML5</li>
+
+          <li>CSS3</li>
+
+          <li>JavaScript</li>
+
+          <li>React</li>
+
+          <li>Accessibility</li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+    <!-- CONTACT SECTION -->
+
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+    >
+
+      <div class="container">
+
+        <h2 id="contact-heading">
+          Contact Me
+        </h2>
+
+        <!-- ACCESSIBLE FORM -->
+
+        <form
+          aria-label="Contact Form"
+        >
+
+          <!-- NAME -->
+
+          <div>
+
+            <label for="name">
+              Full Name
+            </label>
+
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              aria-required="true"
+            />
+
+          </div>
+
+          <!-- EMAIL -->
+
+          <div>
+
+            <label for="email">
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              aria-required="true"
+            />
+
+          </div>
+
+          <!-- MESSAGE -->
+
+          <div>
+
+            <label for="message">
+              Message
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              aria-required="true"
+            ></textarea>
+
+          </div>
+
+          <!-- SUBMIT -->
+
+          <button
+            type="submit"
+            aria-label="Send Message"
+          >
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       FOOTER
+  ========================================= -->
+
+  <footer role="contentinfo">
+
+    <p>
+
+      © 2026 Arun Portfolio.
+      All Rights Reserved.
+
+    </p>
+
+  </footer>
+
+</body>
+
+</html>
